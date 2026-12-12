@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comment Auto-Responder — Live Demo | ManBot</title>
+<meta name="description" content="ManBot Comment Auto-Responder answers comments on Facebook, Instagram, Threads, TikTok and X — courtesy replies handled, anything tricky flagged for a real person. Demo simulation: nothing actually posts.">
+<style>
+  :root{--charcoal:#2b2b2e;--charcoal2:#1e1e21;--tile:#0d0d10;--ink:#f2f2f5;--muted:#a9a9b3;--bg:#2b2b2e;--line:#3a3a40;--purple:#a855f7;--purple2:#7c3aed;--lime:#a3e635;--baby:#7dd3fc;--pink:#f472b6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  a{color:var(--baby);text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{background:linear-gradient(180deg,#1e1e21,#141416);border-bottom:2px solid var(--purple);box-shadow:0 2px 18px rgba(0,0,0,.55)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .brand{font-weight:800;font-size:3rem;line-height:1;letter-spacing:.5px;color:#fff;white-space:nowrap}
+  .brand span{color:var(--baby)}
+  .nav a{color:#d7f9ff;margin-left:20px;font-size:.95rem}
+  .hero{background:radial-gradient(ellipse at 20% 0%,rgba(168,85,247,.28),transparent 55%),radial-gradient(ellipse at 85% 100%,rgba(125,211,252,.20),transparent 55%),linear-gradient(160deg,#333336,#232326);border-bottom:3px solid var(--lime);color:#fff;padding:44px 0 40px}
+  .hero-banner{display:flex;gap:32px;align-items:stretch;text-align:left}
+  .hero-copy{flex:1;min-width:0;align-self:center}
+  .hero h1{font-size:3.1rem;line-height:1.05;margin-bottom:10px}
+  .hero p{color:#d5d5dd;max-width:680px}
+  .price-tag{display:inline-block;margin-top:16px;background:rgba(163,230,53,.14);border:1px solid var(--lime);color:var(--lime);padding:6px 16px;border-radius:999px;font-weight:700}
+  .banner-avatar{width:240px;min-height:240px;align-self:stretch;object-fit:contain;border:3px solid rgba(255,255,255,.85);outline:3px solid var(--purple);outline-offset:4px;border-radius:16px;margin-left:auto}
+  .authbox{margin-top:18px;background:rgba(163,230,53,.10);border:2px solid var(--lime);border-radius:14px;padding:14px 16px;color:#fff}
+  .authbox strong{color:var(--lime)}
+  .authbox p{color:#fff;font-size:.95rem}
+  .simlabel{display:inline-block;margin-top:14px;background:var(--baby);color:#0d0d10;font-weight:800;font-size:.8rem;padding:4px 12px;border-radius:999px;letter-spacing:.05em}
+  .demo{padding:40px 0 56px}
+  .panel{background:linear-gradient(165deg,#1a1a1e,#0d0d10 60%);border:1px solid #44444c;border-radius:16px;padding:24px;margin-bottom:20px;box-shadow:0 10px 28px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+  .panel h2{font-size:1.2rem;color:#fff;margin-bottom:6px}
+  .panel .hint{color:var(--muted);font-size:.92rem;margin-bottom:16px}
+  label{display:block;font-weight:700;color:#e8e8ee;font-size:.92rem;margin:14px 0 6px}
+  input[type=text],textarea,select{width:100%;border:1px solid #4a4a52;border-radius:10px;padding:10px 12px;font-size:.95rem;font-family:inherit;outline:none;background:#1e1e21;color:#f2f2f5}
+  input[type=text]:focus,textarea:focus,select:focus{border-color:var(--baby)}
+  .bigbtn{display:block;width:100%;background:linear-gradient(180deg,#c084fc,var(--purple2) 55%,#5b21b6);color:#fff;box-shadow:0 0 18px rgba(168,85,247,.55),inset 0 1px 0 rgba(255,255,255,.35);border:none;border-radius:12px;padding:16px;font-size:1.05rem;font-weight:800;cursor:pointer;text-align:center}
+  .bigbtn:hover{filter:brightness(1.18)}
+  .bigbtn:disabled{background:#3a3a40;cursor:not-allowed;box-shadow:none}
+  .ghostbtn{display:inline-block;background:linear-gradient(180deg,#1e1e21,#141416);color:var(--baby);border:2px solid var(--baby);border-radius:12px;padding:11px 18px;font-weight:700;cursor:pointer;margin:10px 8px 0 0}
+  .limebtn{display:inline-block;background:linear-gradient(180deg,#d9f99d,#65a30d);color:#0d0d10;border:none;border-radius:12px;padding:12px 20px;font-weight:800;cursor:pointer;margin:10px 8px 0 0;box-shadow:0 0 14px rgba(163,230,53,.45)}
+  .toggle-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+  .switch{position:relative;width:64px;height:34px;flex:none}
+  .switch input{opacity:0;width:0;height:0}
+  .slider{position:absolute;inset:0;background:#3a3a40;border-radius:999px;cursor:pointer;transition:.2s;border:1px solid #55555f}
+  .slider:before{content:"";position:absolute;width:26px;height:26px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+  .switch input:checked + .slider{background:linear-gradient(180deg,#d9f99d,#65a30d)}
+  .switch input:checked + .slider:before{transform:translateX(30px)}
+  .toggle-state{font-weight:800;color:var(--lime);font-size:1.05rem}
+  .toggle-state.off{color:var(--pink)}
+  .counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:16px}
+  .counter{border:1px solid #44444c;border-radius:12px;padding:12px 6px;text-align:center;background:#1e1e21}
+  .counter .n{font-weight:800;color:#fff;font-size:1.4rem}
+  .counter .l{color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+  .counter.answered{border-color:var(--lime)} .counter.answered .n{color:var(--lime)}
+  .counter.flagged{border-color:var(--pink)} .counter.flagged .n{color:var(--pink)}
+  .counter.unanswered{border-color:var(--baby)} .counter.unanswered .n{color:var(--baby)}
+  .feed{display:flex;flex-direction:column;gap:12px}
+  .comment{border:1px solid #44444c;border-radius:14px;padding:14px 16px;background:linear-gradient(165deg,#1a1a1e,#101013)}
+  .comment.flagged{border-color:var(--pink);background:linear-gradient(165deg,#2b1524,#140a10)}
+  .comment.unanswered{border-color:#55555f;opacity:.92}
+  .cmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.8rem;color:var(--muted);margin-bottom:6px}
+  .plat{font-weight:800;color:#fff;padding:2px 10px;border-radius:999px;font-size:.75rem}
+  .plat.fb{background:#1877f2}.plat.ig{background:linear-gradient(45deg,#e6683c,#dc2743,#bc1888)}.plat.th{background:#000;border:1px solid #555}.plat.tt{background:#000;border:1px solid #25f4ee}.plat.x{background:#000;border:1px solid #555}
+  .who{font-weight:700;color:#e8e8ee}
+  .ctext{color:#f2f2f5}
+  .reply{margin-top:10px;margin-left:18px;border-left:3px solid var(--lime);padding:8px 12px;background:rgba(163,230,53,.07);border-radius:0 10px 10px 0}
+  .reply .rmeta{font-size:.78rem;color:var(--lime);font-weight:700}
+  .flag{margin-top:10px;margin-left:18px;border-left:3px solid var(--pink);padding:8px 12px;background:rgba(244,114,182,.08);border-radius:0 10px 10px 0;color:#ffd7ea;font-size:.92rem}
+  .pile{margin-top:10px;margin-left:18px;border-left:3px solid var(--baby);padding:8px 12px;color:var(--baby);font-size:.92rem}
+  .statusline{margin-top:12px;font-weight:700;min-height:1.4em}
+  .statusline.ok{color:var(--lime)} .statusline.warn{color:var(--pink)} .statusline.info{color:var(--baby)}
+  .tplgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .tryrow{display:flex;gap:10px;flex-wrap:wrap}
+  .tryrow input{flex:1;min-width:220px}
+  .faq p{color:#d5d5dd;margin-bottom:12px}
+  .faq strong{color:#fff}
+  .trust{background:#1e1e21;border-top:2px solid var(--purple);padding:26px 0;text-align:center}
+  .trust .t{color:var(--lime);font-weight:800;letter-spacing:.05em;margin-bottom:8px}
+  .trust .v{color:#d5d5dd;font-weight:700}
+  .trust .s{color:var(--muted);font-size:.9rem;margin-top:6px}
+  footer{background:#141416;padding:22px 0;text-align:center;color:var(--muted);font-size:.9rem}
+  @media(max-width:760px){.hero-banner{flex-direction:column}.banner-avatar{width:100%;min-height:200px;margin-left:0}.hero h1{font-size:2.2rem}.brand{font-size:2rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="brand">Man<span>Bot</span></div><nav><a href="https://manbotservices.com">All apps</a><a href="#demo">Live demo</a><a href="#get">Get it</a></nav></div></header>
+
+<section class="hero"><div class="wrap hero-banner">
+  <div class="hero-copy">
+    <h1>💬 Comment Auto-Responder</h1>
+    <p>Every comment answered — thanks, praise, questions and greetings handled in your voice, on Facebook, Instagram, Threads, TikTok and X. Anything angry, tricky or unmatched is <strong>flagged for a real person</strong>, never guessed at. Runs locally on your device.</p>
+    <div class="price-tag">$19/mo</div>
+    <div><span class="simlabel">SIMULATION — nothing actually posts</span></div>
+    <div class="authbox">
+      <p><strong>Demo needs no login — try it now.</strong> The real version connects <strong>once per platform</strong> — Facebook, Instagram, Threads, TikTok and X. Approve ManBot one time on each, and it can answer your comments again and again until you revoke it. You never log in per comment.</p>
+    </div>
+  </div>
+  <img class="banner-avatar" src="manbot-avatar.webp" alt="ManBot avatar">
+</div></section>
+
+<main class="demo wrap" id="demo">
+
+  <section class="panel">
+    <h2>1. Auto-reply switch</h2>
+    <p class="hint">Flip it off and watch comments pile up unanswered. Flip it back on and ManBot clears the pile.</p>
+    <div class="toggle-row">
+      <label class="switch" aria-label="Auto-reply on or off"><input type="checkbox" id="autoToggle" checked><span class="slider"></span></label>
+      <span class="toggle-state" id="toggleState">AUTO-REPLY ON</span>
+    </div>
+    <div class="counters">
+      <div class="counter answered"><div class="n" id="cAnswered">0</div><div class="l">Answered ✓</div></div>
+      <div class="counter flagged"><div class="n" id="cFlagged">0</div><div class="l">Flagged for you ⚑</div></div>
+      <div class="counter unanswered"><div class="n" id="cUnanswered">0</div><div class="l">Waiting unanswered</div></div>
+      <div class="counter"><div class="n" id="cTotal">0</div><div class="l">Comments total</div></div>
+    </div>
+    <div class="statusline info" id="statusLine">Press “Run a busy day” to see a day of comments come in.</div>
+  </section>
+
+  <section class="panel">
+    <h2>2. A busy day of comments</h2>
+    <p class="hint" id="feedDateHint">Comments arrive in order, oldest at the top — just like your real feed.</p>
+    <button class="bigbtn" id="runBtn">▶ Run a busy day</button>
+    <button class="ghostbtn" id="resetBtn">↺ Start over</button>
+    <div class="feed" id="feed" style="margin-top:18px"></div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Try it yourself</h2>
+    <p class="hint">Type a comment the way a follower would — say thanks, ask a price, say hello, or throw it something weird — and see how ManBot answers.</p>
+    <div class="tryrow">
+      <input type="text" id="tryInput" placeholder="e.g. Thanks, love this! How much is it?">
+      <button class="limebtn" id="tryBtn" style="margin-top:0">Send comment</button>
+    </div>
+    <div class="statusline" id="tryStatus"></div>
+  </section>
+
+  <section class="panel">
+    <h2>4. Your reply templates</h2>
+    <p class="hint">Edit any reply in your own voice — changes apply right away. Use {name} and it fills in the commenter's first name. Save your templates to a file on your device and load them back any time.</p>
+    <label for="bizName">Your name / channel name</label>
+    <input type="text" id="bizName" value="Aaron">
+    <div class="tplgrid" id="tplGrid" style="margin-top:8px"></div>
+    <button class="limebtn" id="saveBtn">💾 Save templates file</button>
+    <button class="ghostbtn" id="loadBtn">📂 Load templates file</button>
+    <input type="file" id="loadFile" accept=".json,application/json" style="display:none">
+    <div class="statusline" id="tplStatus"></div>
+  </section>
+
+  <section class="panel faq">
+    <h2>Questions</h2>
+    <p><strong>Does the demo need my logins?</strong> No — demo needs no login, try it now. The real version connects once per platform (Facebook, Instagram, Threads, TikTok, X): approve ManBot one time on each and it answers comments until you revoke it. You never log in per comment.</p>
+    <p><strong>What if a comment is angry or ManBot doesn't understand it?</strong> It's acknowledged politely and flagged for a real person — you. ManBot never guesses an answer and never leaves a commenter in silence.</p>
+    <p><strong>What does it cost?</strong> $19/mo. Pairs perfectly with Multi-Poster: post everywhere, then answer comments everywhere.</p>
+  </section>
+
+  <section class="panel" id="get">
+    <h2>Get Comment Auto-Responder — $19/mo</h2>
+    <p class="hint">Founding customers are the first real installs. Tell us your platforms and we'll get you connected — approve once per platform, then it just works.</p>
+    <a class="bigbtn" href="mailto:aaron@manbotservices.com?subject=Get%20Comment%20Auto-Responder%20%E2%80%94%20%2419%2Fmo">✉️ Get Comment Auto-Responder — $19/mo</a>
+  </section>
+
+</main>
+
+<section class="trust"><div class="wrap">
+  <div class="t">★ BUILT DIFFERENT ★</div>
+  <div class="v">★ Private &amp; Secure &nbsp; ★ No Data Harvesting &nbsp; ★ No Data-Center Clouds &nbsp; ★ No Electric-Grid Spikes</div>
+  <div class="s">ManBot runs lean and local-minded — your comments, your voice, your device.</div>
+</div></section>
+<footer><div class="wrap">ManBot (Aaron Villa) · <a href="https://manbotservices.com">manbotservices.com</a> · <a href="mailto:aaron@manbotservices.com">aaron@manbotservices.com</a></div></footer>
+
+<script>
+"use strict";
+var TEMPLATES = [
+  {key:"thanks",   label:"Thanks",            text:"You're welcome, {name}! Thanks for watching — appreciate you. 🙏"},
+  {key:"praise",   label:"Praise",            text:"Aw, thank you {name}! That means a lot. More coming soon! 🔥"},
+  {key:"greeting", label:"Greeting",          text:"Hey {name}! 👋 Good to see you here. What did you think of the video?"},
+  {key:"goodbye",  label:"Goodbye",           text:"See you next time, {name}! Thanks for stopping by. 👋"},
+  {key:"price",    label:"Price question",    text:"Good question, {name}! All the pricing is on manbotservices.com — or send us a message and we'll walk you through it."},
+  {key:"question", label:"General question",  text:"Great question, {name}! We read every comment — a real person will get you a proper answer shortly."},
+  {key:"sorry",    label:"Sorry / apology",   text:"No worries at all, {name} — all good here. Thanks for being part of this. 🤝"},
+  {key:"please",   label:"Please / request",  text:"You got it, {name}! Thanks for asking — we'll see what we can do. 👍"},
+  {key:"yes",      label:"Yes / agreement",   text:"Love to hear it, {name}! 🙌"},
+  {key:"no",       label:"No / maybe later",  text:"No problem at all, {name} — we'll be here when you're ready. 👍"},
+  {key:"spam",     label:"Spam / promo link", text:"Thanks for stopping by! We keep this space promo-free, so links get held for review."}
+];
+var tpl = {};
+TEMPLATES.forEach(function(t){ tpl[t.key]=t.text; });
+
+function classify(raw){
+  var s = " " + raw.toLowerCase().replace(/[^a-z0-9' ]+/g," ") + " ";
+  function has(words){ return words.some(function(w){ return s.indexOf(w)>-1; }); }
+  if (/https?:|www\.|\.com|\.io|check my|follow me|dm me|make money|free followers|crypto/.test(raw.toLowerCase())) return "spam";
+  if (has([" scam "," ripoff "," rip off "," terrible "," worst "," hate "," angry "," furious "," refund "," never again "," garbage "," trash "," stupid "," idiot "," lawsuit "," lawyer "])) return "flag";
+  if (has([" thank "," thanks "," thx "," appreciate "])) return "thanks";
+  if (has([" sorry "," apologize "," apologies "," my bad "])) return "sorry";
+  if (has([" how much "," price "," cost "," pricing "," charge "," $ "])) return "price";
+  if (has([" bye "," goodbye "," see you "," see ya "," later "," goodnight "," good night "])) return "goodbye";
+  if (has([" hello "," hi "," hey "," howdy "," good morning "," good afternoon "," good evening "," yo "])) return "greeting";
+  if (has([" love "," amazing "," awesome "," great "," fantastic "," incredible "," best "," perfect "," fire "," beautiful "," wonderful "," excellent "," congrats "," congratulations "])) return "praise";
+  if (has([" please "," could you "," can you "," would you "])) return "please";
+  if (has([" yes "," yeah "," yep "," agreed "," exactly "," true "," facts "])) return "yes";
+  if (has([" no "," nope "," nah "," maybe later "," not now "," pass "])) return "no";
+  if (raw.indexOf("?")>-1 || has([" how "," what "," when "," where "," why "," which "," who "])) return "question";
+  return "flag";
+}
+
+var DAY = [
+  {time:"7:04 AM",  plat:"fb", platName:"Facebook",  who:"Maria G.",    text:"Good morning! Just saw the new video with my coffee ☕"},
+  {time:"7:41 AM",  plat:"ig", platName:"Instagram", who:"devon.creates", text:"This is amazing, best one yet 🔥"},
+  {time:"8:15 AM",  plat:"tt", platName:"TikTok",    who:"westtexasdad", text:"Thanks for posting this, helped me a lot"},
+  {time:"9:02 AM",  plat:"x",  platName:"X",         who:"@sarahbuilds", text:"How much does the bundle cost?"},
+  {time:"9:37 AM",  plat:"th", platName:"Threads",   who:"marcus.jpg",  text:"Yes! Exactly what I needed to hear"},
+  {time:"10:20 AM", plat:"fb", platName:"Facebook",  who:"James T.",    text:"Sorry, I missed the live earlier — is there a replay?"},
+  {time:"11:05 AM", plat:"ig", platName:"Instagram", who:"promo.king99", text:"Check my page for FREE followers www.fake-followers.example.com"},
+  {time:"12:30 PM", plat:"tt", platName:"TikTok",    who:"linda.mae",   text:"Please do a part 2!"},
+  {time:"1:48 PM",  plat:"fb", platName:"Facebook",  who:"Robert H.",   text:"This is a total scam, worst service ever, I want a refund right now!!"},
+  {time:"3:12 PM",  plat:"th", platName:"Threads",   who:"ana.creates", text:"What camera do you use for these?"},
+  {time:"4:55 PM",  plat:"ig", platName:"Instagram", who:"jose.r",      text:"No thanks, maybe later"},
+  {time:"6:20 PM",  plat:"x",  platName:"X",         who:"@quietfan",   text:"asdf qwer zxcv blorp"},
+  {time:"8:03 PM",  plat:"fb", platName:"Facebook",  who:"Emily W.",    text:"Love this, thank you so much!"},
+  {time:"9:47 PM",  plat:"tt", platName:"TikTok",    who:"nightowl.tx", text:"Goodnight, see you tomorrow!"}
+];
+
+var feedEl=document.getElementById("feed"), answered=0, flagged=0, waiting=[], total=0, running=false, dayDone=false;
+function firstName(who){ return who.replace(/^@/,"").split(/[ .]/)[0]; }
+function fill(text,who){ return text.split("{name}").join(firstName(who)); }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function todayLabel(){ return new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"}); }
+document.getElementById("feedDateHint").textContent = "Today — " + todayLabel() + ". Comments arrive in order, oldest at the top — just like your real feed.";
+
+function counters(){
+  document.getElementById("cAnswered").textContent=answered;
+  document.getElementById("cFlagged").textContent=flagged;
+  document.getElementById("cUnanswered").textContent=waiting.length;
+  document.getElementById("cTotal").textContent=total;
+}
+function setStatus(msg,cls){ var el=document.getElementById("statusLine"); el.textContent=msg; el.className="statusline "+(cls||"info"); }
+
+function answerComment(c, el){
+  var kind=classify(c.text);
+  el.classList.remove("unanswered");
+  var pile=el.querySelector(".pile"); if(pile) pile.remove();
+  if(kind==="flag"){
+    flagged++; el.classList.add("flagged");
+    var f=document.createElement("div"); f.className="flag";
+    f.innerHTML="⚑ <strong>Flagged for a real person.</strong> ManBot acknowledged it and held it for you — no guessed answer, no silence.";
+    el.appendChild(f);
+  } else {
+    answered++;
+    var r=document.createElement("div"); r.className="reply";
+    r.innerHTML='<div class="rmeta">ManBot replied ✓</div>'+esc(fill(tpl[kind],c.who));
+    el.appendChild(r);
+  }
+  counters();
+}
+function addComment(c){
+  total++;
+  var el=document.createElement("div"); el.className="comment";
+  el.innerHTML='<div class="cmeta"><span class="plat '+c.plat+'">'+c.platName+'</span><span class="who">'+esc(c.who)+'</span><span>'+todayLabel()+' · '+c.time+'</span></div><div class="ctext">'+esc(c.text)+'</div>';
+  feedEl.appendChild(el);
+  el.scrollIntoView({behavior:"smooth",block:"nearest"});
+  if(document.getElementById("autoToggle").checked){
+    setTimeout(function(){ answerComment(c,el); }, 450);
+  } else {
+    el.classList.add("unanswered");
+    var p=document.createElement("div"); p.className="pile"; p.textContent="⏳ Waiting unanswered — auto-reply is off.";
+    el.appendChild(p);
+    waiting.push({c:c,el:el});
+  }
+  counters();
+}
+
+document.getElementById("runBtn").addEventListener("click",function(){
+  if(running) return;
+  if(dayDone){ setStatus("That's the full day. Hit “Start over” to run it again.","info"); return; }
+  running=true; this.disabled=true;
+  setStatus("Comments coming in…","info");
+  var i=0;
+  (function next(){
+    if(i>=DAY.length){
+      running=false; dayDone=true;
+      document.getElementById("runBtn").disabled=false;
+      if(waiting.length) setStatus(waiting.length+" comments are piling up unanswered. Flip auto-reply back on to clear them.","warn");
+      else setStatus("Day done: "+answered+" answered, "+flagged+" flagged for you. Nothing left in silence.","ok");
+      return;
+    }
+    addComment(DAY[i++]);
+    setTimeout(next, 850);
+  })();
+});
+document.getElementById("resetBtn").addEventListener("click",function(){
+  feedEl.innerHTML=""; answered=0; flagged=0; waiting=[]; total=0; running=false; dayDone=false;
+  document.getElementById("runBtn").disabled=false; counters();
+  setStatus("Press “Run a busy day” to see a day of comments come in.","info");
+});
+document.getElementById("autoToggle").addEventListener("change",function(){
+  var st=document.getElementById("toggleState");
+  if(this.checked){
+    st.textContent="AUTO-REPLY ON"; st.className="toggle-state";
+    if(waiting.length){
+      var pile=waiting; waiting=[]; counters();
+      setStatus("Auto-reply back on — clearing the pile of "+pile.length+"…","info");
+      pile.forEach(function(w,idx){ setTimeout(function(){ answerComment(w.c,w.el);
+        if(idx===pile.length-1) setStatus("Pile cleared: "+answered+" answered, "+flagged+" flagged for you.","ok");
+      }, 400*(idx+1)); });
+    } else setStatus("Auto-reply on. New comments get answered right away.","ok");
+  } else {
+    st.textContent="AUTO-REPLY OFF"; st.className="toggle-state off";
+    setStatus("Auto-reply off — new comments will pile up unanswered.","warn");
+  }
+});
+
+function sendTry(){
+  var inp=document.getElementById("tryInput"), v=inp.value.trim(), st=document.getElementById("tryStatus");
+  if(!v){ st.textContent="Type a comment first — try “Thanks, love this!”"; st.className="statusline warn"; inp.focus(); inp.style.borderColor="#f472b6"; return; }
+  inp.style.borderColor="";
+  addComment({time:new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}),plat:"fb",platName:"Facebook",who:"You",text:v});
+  inp.value="";
+  st.textContent = document.getElementById("autoToggle").checked ? "Sent — see ManBot's reply in the feed above ✓" : "Sent — but auto-reply is off, so it's waiting in the pile above.";
+  st.className="statusline ok";
+}
+document.getElementById("tryBtn").addEventListener("click",sendTry);
+document.getElementById("tryInput").addEventListener("keydown",function(e){ if(e.key==="Enter") sendTry(); });
+
+var grid=document.getElementById("tplGrid");
+TEMPLATES.forEach(function(t){
+  var d=document.createElement("div");
+  d.innerHTML='<label for="tpl-'+t.key+'">'+t.label+'</label><textarea id="tpl-'+t.key+'" rows="2"></textarea>';
+  grid.appendChild(d);
+  var ta=d.querySelector("textarea"); ta.value=tpl[t.key];
+  ta.addEventListener("input",function(){ tpl[t.key]=ta.value; });
+});
+function tplSay(msg,cls){ var el=document.getElementById("tplStatus"); el.textContent=msg; el.className="statusline "+cls; }
+document.getElementById("saveBtn").addEventListener("click",function(){
+  var data={app:"ManBot Comment Auto-Responder",name:document.getElementById("bizName").value,templates:tpl};
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="manbot-comment-templates.json"; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  tplSay("Templates saved to your device ✓","ok");
+});
+document.getElementById("loadBtn").addEventListener("click",function(){ document.getElementById("loadFile").click(); });
+document.getElementById("loadFile").addEventListener("change",function(){
+  var f=this.files[0]; if(!f) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var data=JSON.parse(reader.result);
+      var src=data.templates||data, loaded=0;
+      TEMPLATES.forEach(function(t){
+        if(typeof src[t.key]==="string"){ tpl[t.key]=src[t.key]; document.getElementById("tpl-"+t.key).value=src[t.key]; loaded++; }
+      });
+      if(data.name) document.getElementById("bizName").value=data.name;
+      if(!loaded) tplSay("That file didn't contain any templates — nothing changed.","warn");
+      else tplSay("Loaded "+loaded+" templates ✓","ok");
+    }catch(e){ tplSay("Couldn't read that file — it isn't a saved templates file. Nothing changed.","warn"); }
+  };
+  reader.readAsText(f); this.value="";
+});
+counters();
+</script>
+</body>
+</html>
