@@ -81,6 +81,21 @@
   .trust .s{color:var(--muted);font-size:.9rem;margin-top:6px}
   footer{background:#141416;padding:22px 0;text-align:center;color:var(--muted);font-size:.9rem}
   @media(max-width:760px){.hero-banner{flex-direction:column}.banner-avatar{width:100%;min-height:200px;margin-left:0}.hero h1{font-size:2.2rem}.brand{font-size:2rem}}
+
+/* Creator workflow pairing */
+.wf-strip{background:linear-gradient(160deg,#1c1c1f,#0d0d10);border:2px solid #7c3aed;border-radius:16px;padding:14px 16px;margin:0 0 18px;color:#f2f2f5;box-shadow:0 0 14px rgba(124,58,237,.30)}
+.wf-strip h2{font-size:1.05rem;margin:0 0 8px;color:#fff}
+.wf-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:7px 0;font-size:.92rem}
+.wf-label{font-weight:800;color:#a3e635;min-width:118px}
+.wf-row.serious .wf-label{color:#38bdf8}
+.wf-step{display:inline-block;padding:6px 10px;border:1px solid #4a4a52;border-radius:999px;color:#f2f2f5;text-decoration:none;background:#232326;font-weight:700}
+.wf-step:hover{border-color:#a3e635}
+.wf-step.current{background:linear-gradient(180deg,#8b5cf6,#6d28d9);border-color:#c4b5fd;color:#fff;box-shadow:0 0 10px rgba(139,92,246,.55)}
+.wf-arrow{color:#a3e635;font-weight:900}
+.wf-note{color:#d8d8e0;font-size:.92rem;margin:8px 0 0}
+.wf-next{display:inline-block;margin-top:12px;padding:12px 18px;border-radius:12px;background:linear-gradient(180deg,#a3e635,#65a30d);color:#0d0d10;font-weight:900;text-decoration:none}
+.wf-loaded{display:none;margin-top:10px;padding:10px 12px;border:1px solid #38bdf8;border-radius:10px;background:rgba(56,189,248,.12);color:#e0f2fe;font-size:.95rem}
+@media(max-width:620px){.wf-label{min-width:100%}.wf-step{padding:5px 8px;font-size:.86rem}}
 </style>
 </head>
 <body>
@@ -101,6 +116,14 @@
 
 <main class="demo wrap" id="demo">
 
+  <div class="wf-strip" aria-label="Creator workflow">
+    <h2>🧩 Creator workflows — every app pairs up</h2>
+    <div class="wf-row"><span class="wf-label">⚡ Quick flow</span><a class="wf-step" href="https://manbotservices.github.io/content-finder/">1 · Content Finder</a><span class="wf-arrow">→</span><a class="wf-step" href="https://manbotservices.github.io/meme-maker/">2 · GIF &amp; Meme Maker</a><span class="wf-arrow">→</span><a class="wf-step" href="https://manbotservices.github.io/multi-poster/">3 · Multi-Poster</a></div>
+    <div class="wf-row serious"><span class="wf-label">🎬 Serious flow</span><a class="wf-step" href="https://manbotservices.github.io/music-studio/">1 · Music Studio</a><span class="wf-arrow">→</span><a class="wf-step" href="https://manbotservices.github.io/video-creator/">2 · Video Creator</a><span class="wf-arrow">→</span><a class="wf-step" href="https://manbotservices.github.io/multi-poster/">3 · Multi-Poster</a></div>
+    <p class="wf-note">Pairing tip: post with <a href="https://manbotservices.github.io/multi-poster/" style="color:#38bdf8">Multi-Poster</a>, find your next topic in <a href="https://manbotservices.github.io/content-finder/" style="color:#38bdf8">Content Finder</a>, then answer the comments here. <strong>Simulation — nothing actually posts.</strong></p>
+  </div>
+
+  
   <section class="panel">
     <h2>1. Auto-reply switch</h2>
     <p class="hint">Flip it off and watch comments pile up unanswered. Flip it back on and ManBot clears the pile.</p>
