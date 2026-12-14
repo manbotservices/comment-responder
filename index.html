@@ -160,11 +160,11 @@
 
   <section class="panel">
     <h2>4. Your reply templates</h2>
-    <p class="hint">Edit any reply in your own voice — changes apply right away. Use {name} and it fills in the commenter's first name. Save your templates to a file on your device and load them back any time.</p>
+    <p class="hint">Edit any reply in your own voice — changes apply right away. Use {name} and it fills in the commenter's first name. Template files are locked in this demo — downloads unlock with Creator Bundle $49.99/mo. Loading a templates file you already have still works.</p>
     <label for="bizName">Your name / channel name</label>
     <input type="text" id="bizName" value="Aaron">
     <div class="tplgrid" id="tplGrid" style="margin-top:8px"></div>
-    <button class="limebtn" id="saveBtn">💾 Save templates file</button>
+    <a class="limebtn" id="saveBtn" href="https://square.link/u/InOCPr8Q" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">🔒 Save templates — unlock $49.99/mo</a>
     <button class="ghostbtn" id="loadBtn">📂 Load templates file</button>
     <input type="file" id="loadFile" accept=".json,application/json" style="display:none">
     <div class="statusline" id="tplStatus"></div>
@@ -355,14 +355,7 @@ TEMPLATES.forEach(function(t){
   ta.addEventListener("input",function(){ tpl[t.key]=ta.value; });
 });
 function tplSay(msg,cls){ var el=document.getElementById("tplStatus"); el.textContent=msg; el.className="statusline "+cls; }
-document.getElementById("saveBtn").addEventListener("click",function(){
-  var data={app:"ManBot Comment Auto-Responder",name:document.getElementById("bizName").value,templates:tpl};
-  var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-  var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
-  a.download="manbot-comment-templates.json"; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
-  tplSay("Templates saved to your device ✓","ok");
-});
+/* DEMO LOCK: templates download disabled; load still works. */
 document.getElementById("loadBtn").addEventListener("click",function(){ document.getElementById("loadFile").click(); });
 document.getElementById("loadFile").addEventListener("change",function(){
   var f=this.files[0]; if(!f) return;
